@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>CashRofi - Status Pinjaman (Tunggakan)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 20px 16px 80px 16px;
+        }
+
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 20px 20px 12px 20px;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .logo-area {
+            flex: 1;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .tagline {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+        .avatar-btn {
+            cursor: pointer;
+            background: linear-gradient(145deg, #1E3C72, #2A5298);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            border: 2px solid white;
+            overflow: hidden;
+        }
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .avatar-icon {
+            font-size: 26px;
+            color: white;
+        }
+
+        .account-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 100;
+            justify-content: flex-end;
+        }
+        .account-menu {
+            background: white;
+            width: 85%;
+            max-width: 320px;
+            height: 100%;
+            padding: 24px 20px;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-radius: 24px 0 0 24px;
+        }
+        .account-header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .account-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #1E3C72, #2A5298);
+        }
+        .account-avatar-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .account-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1E3C72;
+        }
+        .account-email {
+            font-size: 13px;
+            color: #6c757d;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 4px;
+        }
+        .menu-item:hover {
+            background: #F0F4FA;
+        }
+        .menu-icon {
+            font-size: 22px;
+            width: 32px;
+            text-align: center;
+        }
+        .menu-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #2d3e5f;
+        }
+        .logout-item {
+            margin-top: auto;
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+            color: #D9534F;
+        }
+        .logout-item .menu-text {
+            color: #D9534F;
+        }
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            align-self: flex-end;
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+
+        .warning-banner {
+            background: #FEE2E2;
+            border-left: 5px solid #DC2626;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .warning-icon {
+            font-size: 28px;
+        }
+        .warning-text h4 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #991B1B;
+        }
+        .warning-text p {
+            font-size: 12px;
+            color: #B91C1C;
+        }
+
+        .limit-card {
+            background: linear-gradient(145deg, #8B1E1E, #5C1010);
+            border-radius: 28px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .limit-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        .limit-value {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .total-limit {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+        .btn-danger {
+            background: #DC2626;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-danger:hover {
+            background: #B91C1C;
+            transform: scale(0.98);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin: 16px 0 12px 0;
+            color: #1E2F4B;
+        }
+
+        .loan-card {
+            background: #F8FAFF;
+            border-radius: 24px;
+            padding: 18px;
+            border: 1px solid #E9EEF5;
+            margin-bottom: 20px;
+        }
+        .loan-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .loan-label {
+            color: #6c86a3;
+        }
+        .loan-value {
+            font-weight: 600;
+            color: #1E3C72;
+        }
+        .overdue-badge {
+            background: #DC2626;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-danger {
+            background: #DC2626;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tagihan-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 18px;
+            border: 1px solid #E2E8F2;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .tagihan-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .total-tagihan {
+            font-size: 22px;
+            font-weight: 800;
+            color: #DC2626;
+        }
+        .status-badge-overdue {
+            background: #DC2626;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-bayar {
+            background: #DC2626;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-bayar:hover {
+            background: #B91C1C;
+        }
+
+        .denda-card {
+            background: #FFF6E8;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-top: 12px;
+            border: 1px solid #FFE2B5;
+        }
+        .denda-text {
+            font-size: 13px;
+            color: #B45F06;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px 22px;
+            border-top: 1px solid #ECF0F5;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+            z-index: 10;
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            opacity: 0.6;
+        }
+        .nav-item.active {
+            opacity: 1;
+            font-weight: 600;
+            color: #1E3C72;
+        }
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal-content {
+            background: white;
+            max-width: 300px;
+            width: 80%;
+            padding: 24px;
+            border-radius: 32px;
+            text-align: center;
+        }
+        .modal-close {
+            margin-top: 16px;
+            background: #1E3C72;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        footer {
+            font-size: 10px;
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo">Cash<span>Rofi</span></div>
+            <div class="tagline">Pinjaman Cepat dan Aman</div>
+        </div>
+        <div class="avatar-btn" id="avatarBtn">
+            <img src="profile.jpg" class="avatar-img" alt="Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="avatar-icon" style="display: none;">👤</span>
+        </div>
+    </div>
+
+    <div id="accountOverlay" class="account-overlay">
+        <div class="account-menu">
+            <button class="close-menu" id="closeMenuBtn">✕</button>
+            <div class="account-header">
+                <div class="account-avatar-large" id="largeAvatar">
+                    <img src="profile.jpg" alt="Profile" onerror="this.style.display='none'; this.parentElement.innerHTML='👤'; this.parentElement.style.fontSize='44px'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center';">
+                </div>
+                <div class="account-name">Adit Firmansyah</div>
+                <div class="account-email">aditadit1345@gmail.com</div>
+                <div style="font-size:12px; color:#aaa; margin-top:6px;">Member sejak 2024</div>
+            </div>
+            <div class="menu-item" data-action="info">
+                <div class="menu-icon">ℹ️</div>
+                <div class="menu-text">Informasi Pengguna</div>
+            </div>
+            <div class="menu-item" data-action="settings">
+                <div class="menu-icon">⚙️</div>
+                <div class="menu-text">Setelan</div>
+            </div>
+            <div class="menu-item" data-action="preferences">
+                <div class="menu-icon">🎨</div>
+                <div class="menu-text">Preferensi</div>
+            </div>
+            <div class="menu-item" data-action="security">
+                <div class="menu-icon">🔒</div>
+                <div class="menu-text">Keamanan</div>
+            </div>
+            <div class="menu-item logout-item" data-action="logout">
+                <div class="menu-icon">🚪</div>
+                <div class="menu-text">Keluar</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="warning-banner">
+        <div class="warning-icon">⚠️</div>
+        <div class="warning-text">
+            <h4>PERINGATAN TUNGGAKAN SERIUS!</h4>
+            <p>Adit Firmansyah, utang pokok Rp52.500.000 + denda. Segera hubungi CS!</p>
+        </div>
+    </div>
+
+    <div class="limit-card">
+        <div class="limit-label">Limit Tersedia</div>
+        <div class="limit-value">Rp 0</div>
+        <div class="total-limit">Plafon Awal Rp 50.000.000 · <span style="color:#FFB347;">AKUN BEKU</span></div>
+        <button class="btn-danger" id="blokirBtn">⚠️ Akun Dibekukan · Hubungi CS</button>
+    </div>
+
+    <div class="section-title">📋 Pinjaman Aktif</div>
+    <div class="loan-card">
+        <div class="loan-row">
+            <span class="loan-label">Nomor Pinjaman</span>
+            <span class="loan-value">CFR-240101-88888</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Utang Pokok</span>
+            <span class="loan-value" style="font-size: 18px; font-weight: 800; color:#DC2626;">Rp 52.500.000</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Sisa Pokok</span>
+            <span class="loan-value" style="color:#DC2626;">Rp 52.500.000</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Tenor Awal</span>
+            <span class="loan-value">12 Bulan</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Cicilan per Bulan</span>
+            <span class="loan-value">Rp 4.800.000</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Jatuh Tempo Terakhir</span>
+            <span class="loan-value">15 Januari 2025 <span class="overdue-badge">Lewat 45 hari!</span></span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Status</span>
+            <span class="loan-value"><span class="badge-danger">TUNGGATAN KRITIS</span></span>
+        </div>
+    </div>
+
+    <div class="section-title">💰 Rincian Tunggakan</div>
+    <div class="tagihan-card">
+        <div class="tagihan-row">
+            <span class="loan-label">Utang Pokok</span>
+            <span class="total-tagihan">Rp 52.500.000</span>
+        </div>
+        <div class="tagihan-row">
+            <span class="loan-label">Denda Keterlambatan (45 hari)</span>
+            <span class="loan-value" style="color:#DC2626;">+ Rp 6.750.000</span>
+        </div>
+        <div class="tagihan-row">
+            <span class="loan-label">Biaya Penagihan</span>
+            <span class="loan-value" style="color:#DC2626;">+ Rp 1.500.000</span>
+        </div>
+        <div class="tagihan-row">
+            <span class="loan-label"><strong>TOTAL KEWAJIBAN</strong></span>
+            <span class="total-tagihan" style="font-size: 26px;">Rp 60.750.000</span>
+        </div>
+        <div class="tagihan-row">
+            <span class="loan-label">Status</span>
+            <span class="status-badge-overdue">OVERDUE 45+ HARI</span>
+        </div>
+        
+        <div class="denda-card">
+            <div class="denda-text">📢 Denda berjalan: Rp 75.000/hari. Segera lunasi atau ajukan restrukturisasi!</div>
+        </div>
+        
+        <button class="btn-bayar" id="bayarBtn">💳 BAYAR TAGIHAN (Rp 60.750.000)</button>
+        <button class="btn-ajukan" id="restrukturisasiBtn" style="background:#FFB347; margin-top: 10px;">🔄 Ajukan Restrukturisasi</button>
+    </div>
+
+    <div class="section-title">📜 Riwayat Tunggakan</div>
+    <div class="loan-card">
+        <div class="loan-row">
+            <span class="loan-label">Februari 2025 (Rp 4.800.000)</span>
+            <span class="loan-value" style="color:#DC2626;">Belum dibayar + denda</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Januari 2025 (Rp 4.800.000)</span>
+            <span class="loan-value" style="color:#DC2626;">Belum dibayar + denda</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Desember 2024 (Rp 4.800.000)</span>
+            <span class="loan-value" style="color:#DC2626;">Belum dibayar + denda</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">November 2024 (Rp 4.800.000)</span>
+            <span class="loan-value" style="color:#DC2626;">Belum dibayar + denda</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">Oktober 2024 (Rp 4.800.000)</span>
+            <span class="loan-value" style="color:#DC2626;">Belum dibayar + denda</span>
+        </div>
+        <div class="loan-row">
+            <span class="loan-label">September 2024 (Rp 4.800.000)</span>
+            <span class="loan-value" style="color:#DC2626;">Belum dibayar + denda</span>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <div class="nav-item active" data-nav="beranda">
+        <div class="nav-icon">🏠</div>
+        <div class="nav-label">Beranda</div>
+    </div>
+    <div class="nav-item" data-nav="pinjaman">
+        <div class="nav-icon">📄</div>
+        <div class="nav-label">Pinjaman</div>
+    </div>
+    <div class="nav-item" data-nav="tagihan">
+        <div class="nav-icon">💰</div>
+        <div class="nav-label">Tagihan</div>
+    </div>
+    <div class="nav-item" data-nav="akun">
+        <div class="nav-icon">👤</div>
+        <div class="nav-label">Akun</div>
+    </div>
+</div>
+
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <p id="modalMessage">Informasi</p>
+        <button class="modal-close" id="closeModal">Tutup</button>
+    </div>
+</div>
+
+<footer style="max-width:500px; margin:10px auto 0 auto; text-align:center; font-size:11px; color:#aaa">
+    CashRofi©
+</footer>
+
+<script>
+    const modal = document.getElementById('infoModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const closeModalBtn = document.getElementById('closeModal');
+    const accountOverlay = document.getElementById('accountOverlay');
+    const avatarBtn = document.getElementById('avatarBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+    function showMessage(msg) {
+        modalMessage.innerText = msg;
+        modal.style.display = 'flex';
+    }
+
+    closeModalBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+        if (e.target === accountOverlay) accountOverlay.style.display = 'none';
+    };
+
+    avatarBtn.onclick = () => {
+        accountOverlay.style.display = 'flex';
+    };
+    closeMenuBtn.onclick = () => {
+        accountOverlay.style.display = 'none';
+    };
+
+    const menuItems = document.querySelectorAll('.menu-item');
+    menuItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            const action = item.getAttribute('data-action');
+            accountOverlay.style.display = 'none';
+            if (action === 'info') {
+                showMessage('📋 Adit Firmansyah, No. KTP: 1234567890123456, Tunggakan 45+ hari, Total kewajiban Rp60.750.000');
+            } else if (action === 'settings') {
+                showMessage('⚙️ Fitur setelan dinonaktifkan karena akun bermasalah.');
+            } else if (action === 'preferences') {
+                showMessage('🎨 Preferensi tidak tersedia untuk akun terblokir.');
+            } else if (action === 'security') {
+                showMessage('🔒 Segera lunasi tunggakan untuk mengaktifkan fitur keamanan.');
+            } else if (action === 'logout') {
+                window.location.href = 'index.html';
+            }
+        });
+    });
+
+    document.getElementById('blokirBtn').addEventListener('click', () => {
+        showMessage('📞 Adit Firmansyah, akun dibekukan. Hubungi CS di 1500-123 atau datang ke kantor cabang terdekat.');
+    });
+
+    document.getElementById('bayarBtn').addEventListener('click', () => {
+        showMessage('💸 Silakan transfer Rp60.750.000 ke rekening CashRofi BCA 123-456-7890 a.n PT CashRofi Indonesia. Konfirmasi setelah transfer.');
+    });
+
+    document.getElementById('restrukturisasiBtn').addEventListener('click', () => {
+        showMessage('🔄 Form restrukturisasi akan dikirim ke aditadit1345@gmail.com. Proses evaluasi 3-5 hari kerja.');
+    });
+
+    const navItems = document.querySelectorAll('.nav-item');
+    function setActive(navId) {
+        navItems.forEach(item => {
+            const id = item.getAttribute('data-nav');
+            if (id === navId) item.classList.add('active');
+            else item.classList.remove('active');
+        });
+    }
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const navId = item.getAttribute('data-nav');
+            setActive(navId);
+            let message = '';
+            switch(navId) {
+                case 'beranda': message = '🏠 Adit Firmansyah, total tunggakan Anda Rp60.750.000. Segera lunasi!'; break;
+                case 'pinjaman': message = '📋 Utang pokok Rp52.500.000 dengan bunga dan denda berjalan.'; break;
+                case 'tagihan': message = '💰 Tagihan jatuh tempo + denda total Rp60.750.000'; break;
+                case 'akun': message = '👤 Akun dibekukan. Hubungi CS untuk informasi lebih lanjut.'; break;
+            }
+            showMessage(message);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>

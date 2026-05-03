@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>CashRofi - Ajukan Pinjaman</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 20px 16px 80px 16px;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 20px 20px 30px 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .back-btn {
+            background: #F0F4FA;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1E3C72;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: #F8FAFF;
+            padding: 12px;
+            border-radius: 40px;
+        }
+        .step-badge {
+            background: #FFB347;
+            color: #1E2F4B;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .step-text {
+            font-size: 13px;
+            color: #5a6e8a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1E3C72;
+            margin-bottom: 6px;
+        }
+        .required {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #E2E8F2;
+            border-radius: 20px;
+            font-size: 15px;
+            transition: 0.2s;
+            background: white;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #FFB347;
+            box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.1);
+        }
+
+        .nominal-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .nominal-btn {
+            background: #F0F4FA;
+            border: 1px solid #E2E8F2;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1E3C72;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nominal-btn:hover, .nominal-btn.active {
+            background: #FFB347;
+            border-color: #FFB347;
+            color: #1E2F4B;
+        }
+
+        .simulasi-card {
+            background: #F8FAFF;
+            border-radius: 20px;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px solid #E9EEF5;
+        }
+        .simulasi-title {
+            font-size: 13px;
+            color: #5a6e8a;
+            margin-bottom: 8px;
+        }
+        .simulasi-nilai {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1E3C72;
+        }
+        .simulasi-detail {
+            font-size: 12px;
+            color: #6c86a3;
+            margin-top: 6px;
+        }
+
+        .info-card {
+            background: #E6F0FF;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1E3C72;
+        }
+
+        .btn-submit {
+            background: #FFB347;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 18px;
+            color: #1E2F4B;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn-submit:hover {
+            background: #FFA01E;
+            transform: scale(0.98);
+        }
+
+        .note {
+            font-size: 11px;
+            color: #aaa;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal-content {
+            background: white;
+            max-width: 320px;
+            width: 85%;
+            padding: 24px;
+            border-radius: 32px;
+            text-align: center;
+        }
+        .modal-close {
+            margin-top: 16px;
+            background: #1E3C72;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <div class="logo">Cash<span style="color:#1E3C72;">Rofi</span></div>
+        <a href="index.html" class="back-btn">← Kembali</a>
+    </div>
+
+    <div class="progress-step">
+        <span class="step-badge">Ajukan Pinjaman</span>
+        <span class="step-text">Isi detail pinjaman yang diinginkan</span>
+    </div>
+
+    <div class="info-card">
+        💡 Informasi: Bunga 0% untuk pengajuan pertama (berlaku 1 bulan). Dana cair dalam 5 menit setelah disetujui.
+    </div>
+
+    <form id="pinjamanForm">
+        <!-- Jumlah Pinjaman -->
+        <div class="form-group">
+            <label>Jumlah Pinjaman <span class="required">*</span></label>
+            <input type="number" id="jumlahPinjaman" placeholder="Contoh: 5000000" value="5000000" required>
+            <div class="nominal-buttons">
+                <button type="button" class="nominal-btn" data-nominal="1000000">Rp 1 Juta</button>
+                <button type="button" class="nominal-btn" data-nominal="2000000">Rp 2 Juta</button>
+                <button type="button" class="nominal-btn" data-nominal="5000000">Rp 5 Juta</button>
+                <button type="button" class="nominal-btn" data-nominal="10000000">Rp 10 Juta</button>
+                <button type="button" class="nominal-btn" data-nominal="25000000">Rp 25 Juta</button>
+                <button type="button" class="nominal-btn" data-nominal="50000000">Rp 50 Juta</button>
+            </div>
+        </div>
+
+        <!-- Tenor -->
+        <div class="form-group">
+            <label>Tenor (Jangka Waktu) <span class="required">*</span></label>
+            <select id="tenor" required>
+                <option value="3">3 Bulan</option>
+                <option value="6" selected>6 Bulan</option>
+                <option value="12">12 Bulan</option>
+                <option value="18">18 Bulan</option>
+                <option value="24">24 Bulan</option>
+            </select>
+        </div>
+
+        <!-- Keperluan Pinjaman -->
+        <div class="form-group">
+            <label>Keperluan Pinjaman <span class="required">*</span></label>
+            <select id="keperluan" required>
+                <option value="Modal Usaha">Modal Usaha</option>
+                <option value="Biaya Pendidikan">Biaya Pendidikan</option>
+                <option value="Kesehatan">Kesehatan</option>
+                <option value="Renovasi Rumah">Renovasi Rumah</option>
+                <option value="Pembelian Kendaraan">Pembelian Kendaraan</option>
+                <option value="Liburan">Liburan</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+
+        <!-- Simulasi Cicilan -->
+        <div class="simulasi-card">
+            <div class="simulasi-title">💡 Perkiraan Cicilan per Bulan</div>
+            <div class="simulasi-nilai" id="cicilanPerBulan">Rp 0</div>
+            <div class="simulasi-detail" id="simulasiDetail">Bunga promo 0% untuk pengajuan pertama (berlaku 1 bulan)</div>
+        </div>
+
+        <!-- Rekening Tujuan -->
+        <div class="form-group">
+            <label>Nomor Rekening Tujuan <span class="required">*</span></label>
+            <input type="text" id="rekening" placeholder="Contoh: 1234567890 (Bank BCA)" required>
+        </div>
+
+        <!-- Nama Pemilik Rekening -->
+        <div class="form-group">
+            <label>Nama Pemilik Rekening <span class="required">*</span></label>
+            <input type="text" id="namaRekening" placeholder="Sesuai dengan nama KTP" required>
+        </div>
+
+        <!-- Nama Bank -->
+        <div class="form-group">
+            <label>Nama Bank <span class="required">*</span></label>
+            <select id="bank" required>
+                <option value="BCA">BCA</option>
+                <option value="Mandiri">Mandiri</option>
+                <option value="BRI">BRI</option>
+                <option value="BNI">BNI</option>
+                <option value="CIMB Niaga">CIMB Niaga</option>
+                <option value="Danamon">Danamon</option>
+                <option value="Permata">Permata</option>
+                <option value="Other">Bank Lainnya</option>
+            </select>
+        </div>
+
+        <!-- Penghasilan Bulanan -->
+        <div class="form-group">
+            <label>Penghasilan Bulanan <span class="required">*</span></label>
+            <select id="penghasilan" required>
+                <option value="< 1 Juta">&lt; Rp 1.000.000</option>
+                <option value="1-2 Juta">Rp 1.000.000 - Rp 2.000.000</option>
+                <option value="2-5 Juta">Rp 2.000.000 - Rp 5.000.000</option>
+                <option value="5-10 Juta">Rp 5.000.000 - Rp 10.000.000</option>
+                <option value="> 10 Juta">&gt; Rp 10.000.000</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-submit">✅ AJUKAN PINJAMAN SEKARANG</button>
+        <div class="note">Dengan mengirim, Anda menyetujui Syarat & Ketentuan CashRofi</div>
+    </form>
+</div>
+
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <p id="modalMessage">✅ Pengajuan berhasil!</p>
+        <button class="modal-close" id="closeModal">Tutup</button>
+    </div>
+</div>
+
+<script>
+    // ========== HITUNG CICILAN ==========
+    const jumlahPinjamanInput = document.getElementById('jumlahPinjaman');
+    const tenorSelect = document.getElementById('tenor');
+    const cicilanSpan = document.getElementById('cicilanPerBulan');
+    const simulasiDetail = document.getElementById('simulasiDetail');
+
+    function hitungCicilan() {
+        let jumlah = parseInt(jumlahPinjamanInput.value) || 0;
+        let tenor = parseInt(tenorSelect.value);
+        
+        if (jumlah > 0 && tenor > 0) {
+            let cicilan = Math.ceil(jumlah / tenor);
+            cicilanSpan.innerText = 'Rp ' + cicilan.toLocaleString('id-ID');
+            simulasiDetail.innerHTML = `Tenor ${tenor} bulan · Bunga 0% (promo member baru berlaku 1 bulan) · Total bayar Rp ${jumlah.toLocaleString('id-ID')}`;
+        } else {
+            cicilanSpan.innerText = 'Rp 0';
+            simulasiDetail.innerHTML = 'Masukkan jumlah pinjaman yang valid';
+        }
+    }
+
+    jumlahPinjamanInput.addEventListener('input', hitungCicilan);
+    tenorSelect.addEventListener('change', hitungCicilan);
+    
+    const nominalBtns = document.querySelectorAll('.nominal-btn');
+    nominalBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const nominal = parseInt(btn.getAttribute('data-nominal'));
+            jumlahPinjamanInput.value = nominal;
+            hitungCicilan();
+            nominalBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    hitungCicilan();
+
+    // ========== SUBMIT PINJAMAN ==========
+    const form = document.getElementById('pinjamanForm');
+    const modal = document.getElementById('successModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const jumlah = document.getElementById('jumlahPinjaman').value;
+        const tenor = document.getElementById('tenor').value;
+        const keperluan = document.getElementById('keperluan').value;
+        const rekening = document.getElementById('rekening').value.trim();
+        const namaRekening = document.getElementById('namaRekening').value.trim();
+        const bank = document.getElementById('bank').value;
+        const penghasilan = document.getElementById('penghasilan').value;
+
+        if (!jumlah || !rekening || !namaRekening) {
+            alert('⚠️ Harap isi semua field bertanda *');
+            return;
+        }
+
+        const cicilan = cicilanSpan.innerText;
+        
+        const dataPinjaman = {
+            jumlahPinjaman: parseInt(jumlah),
+            tenor: tenor + ' bulan',
+            keperluan: keperluan,
+            rekeningTujuan: rekening,
+            namaPemilikRekening: namaRekening,
+            bank: bank,
+            penghasilanBulanan: penghasilan,
+            cicilanPerBulan: cicilan,
+            tanggalPengajuan: new Date().toLocaleString(),
+            status: "Menunggu Persetujuan"
+        };
+
+        localStorage.setItem('pengajuanPinjaman', JSON.stringify(dataPinjaman));
+        console.log('Data Pengajuan Pinjaman:', dataPinjaman);
+
+        modalMessage.innerHTML = `✅ Pengajuan Rp ${parseInt(jumlah).toLocaleString('id-ID')} diterima!<br><br>Cicilan: ${cicilan}/bulan (${tenor} bulan)<br>Dana akan dikirim ke rekening ${bank} a/n ${namaRekening}<br>Proses persetujuan 1x24 jam.`;
+        modal.style.display = 'flex';
+    });
+
+    closeModalBtn.onclick = () => {
+        modal.style.display = 'none';
+        window.location.href = 'index.html';
+    };
+    window.onclick = (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            window.location.href = 'index.html';
+        }
+    };
+</script>
+</body>
+</html>
